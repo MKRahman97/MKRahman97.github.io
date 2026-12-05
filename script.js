@@ -339,6 +339,31 @@ function renderWork(data) {
     });
 }
 
+// ── Awards ────────────────────────────────────────────────────────────────────
+// Oldest first: each step sits higher as the recognised work grew in scope
+// (item.level 1-3), so the row reads as a rising trace.
+
+function renderAwards(data) {
+    const a = data.awards;
+    const section = document.getElementById('awards');
+    if (!a || !data.meta.showAward) { section.hidden = true; return; }
+    section.hidden = false;
+    document.getElementById('awards-intro').textContent = a.intro || '';
+    document.getElementById('awards-peer').textContent = a.peer || '';
+
+    const list = document.getElementById('awards-list');
+    list.innerHTML = '';
+    a.items.forEach(item => {
+        list.appendChild(el('li', { class: 'award', style: `--level: ${item.level || 1}` }, [
+            el('p', { class: 'award-date', text: item.date }),
+            el('h3', { class: 'award-built', text: item.built }),
+            el('p', { class: 'award-name' }, [icon('bx bx-award'), item.award]),
+            el('p', { class: 'award-summary', text: item.summary }),
+            item.link ? el('a', { class: 'award-link', href: item.link, text: item.linkText }) : null
+        ]));
+    });
+}
+
 // ── Experience and education ──────────────────────────────────────────────────
 
 function renderTimeline(data) {
@@ -578,6 +603,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 }, 150);
             });
             renderWork(data);
+            renderAwards(data);
             renderTimeline(data);
             renderPapers(data);
             renderSkills(data);

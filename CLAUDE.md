@@ -34,6 +34,8 @@ hero:        firstName, lastName, role, pitch, readout[{key,value}], cvHref, cvD
 social:      [{ label, href, icon }]          icon = full class string, e.g. "bx bxl-linkedin" or "ai ai-orcid"
 spectrum:    [{ id, label, position 0-1, height 0-1, summary, awardSummary?, link, linkText }]
 work:        [{ id, name, expansion, org, years, featured?, award?, summary, points?, result, stack[], link?, linkText? }]
+awards:      { intro, items[{ date, level 1-3, built, award, summary, link?, linkText? }], peer }
+             oldest first; level = how high the step sits (scope of the recognised work). Shown only when meta.showAward is true.
 experience:  [{ years, role, org, location, points[] }]
 education:   [{ years, degree, org, note? }]
 paperTopics: [{ id, label }]                   filter chips; "all" plus topic ids used below

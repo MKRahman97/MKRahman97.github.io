@@ -615,6 +615,64 @@ button, input, textarea { font: inherit; color: inherit; }
 .footer-top:hover { color: var(--signal); }
 
 /* ── Responsive ─────────────────────────────────────────────────────────────── */
+/* ── Awards ─────────────────────────────────────────────────────────────────── */
+/* Three columns that share a baseline. Each step's top sits higher (--level 1-3),
+   and the amber top borders plus risers draw one rising trace across the row. */
+.awards-intro { color: var(--muted); max-width: 62ch; margin: -1rem 0 2rem; }
+.awards {
+    --step: 2.75rem;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    border-bottom: 1px solid var(--line);
+}
+.award {
+    position: relative;
+    margin-top: calc((3 - var(--level, 1)) * var(--step));
+    padding: 1.25rem clamp(1rem, 2.2vw, 1.5rem) 1.5rem;
+    background: var(--panel);
+    border-top: 2px solid var(--mark);
+    display: flex;
+    flex-direction: column;
+    gap: .45rem;
+}
+.award + .award { border-left: 1px solid var(--line); }
+/* Riser: from this step's top down to the previous step's top. */
+.award + .award::before {
+    content: "";
+    position: absolute;
+    left: -1px;
+    top: -2px;
+    width: 2px;
+    height: calc(var(--step) + 2px);
+    background: var(--mark);
+}
+.award-date { font-family: var(--font-data); font-size: .88rem; color: var(--signal); }
+.award-built {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: var(--name-weight);
+    line-height: 1.15;
+}
+.award-name {
+    display: flex;
+    align-items: center;
+    gap: .35rem;
+    color: var(--mark);
+    font-weight: 500;
+    font-size: .95rem;
+}
+.award-name i { font-size: 1.15rem; }
+.award-summary { color: var(--muted); font-size: .97rem; }
+.award-link { color: var(--signal); font-size: .95rem; margin-top: auto; padding-top: .4rem; align-self: flex-start; }
+.awards-peer {
+    margin-top: 1.25rem;
+    max-width: 72ch;
+    color: var(--muted);
+    font-size: .97rem;
+}
+
 @media (max-width: 980px) {
     .work-item.featured .work-body { display: flex; }
     .timeline-grid { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
@@ -650,6 +708,10 @@ button, input, textarea { font: inherit; color: inherit; }
     .hero-readout div { grid-template-columns: 5.5rem minmax(0, 1fr); }
 
     .work { grid-template-columns: minmax(0, 1fr); }
+    .awards { grid-template-columns: minmax(0, 1fr); border-bottom: 0; gap: .75rem; }
+    .award { margin-top: 0; border-top: 0; border-left: 2px solid var(--mark); }
+    .award + .award { border-left: 2px solid var(--mark); }
+    .award + .award::before { display: none; }
     .readout-item { grid-template-columns: minmax(0, 1fr); }
     .readout-label { grid-row: auto; }
     .readout-link { grid-column: 1; }

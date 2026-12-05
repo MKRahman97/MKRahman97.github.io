@@ -3,7 +3,7 @@
     "siteTitle": "Mohammed Rahman | Senior Scientist and Python developer at GSK",
     "brand": "M. K. Rahman",
     "authorName": "M. Rahman",
-    "showAward": false,
+    "showAward": true,
     "footer": "Mohammed Rahman, Stevenage, UK"
   },
 
@@ -128,6 +128,35 @@
     }
   ],
 
+  "awards": {
+    "intro": "Three GSK awards recognised the same work as it grew from a single dashboard into one app for analysing medicines made from DNA and RNA.",
+    "items": [
+      {
+        "date": "December 2025",
+        "level": 1,
+        "built": "A sequencing data dashboard",
+        "award": "Silver recognition award, GSK",
+        "summary": "Brings oligonucleotide sequencing data into one interactive view, filling gaps in commercial software and cutting write-up and review time by up to 75% per experiment."
+      },
+      {
+        "date": "August 2026",
+        "level": 2,
+        "built": "A faster sequencing process",
+        "award": "Bronze recognition award, GSK",
+        "summary": "A start-to-finish process: planned data collection, better tools for reading the data and simpler reporting. Rolled out to the mass spectrometry team, it made first-time sequencing much faster."
+      },
+      {
+        "date": "December 2026",
+        "level": 3,
+        "built": "One combined analysis app",
+        "award": "GSK award",
+        "summary": "Tools, now combined into one app, that help identify molecules by their weight across drug types and fill gaps in commercial software. Sequencing now takes days, not weeks.",
+        "link": "#work-mosaic",
+        "linkText": "Read about the app"
+      }
+    ],
+    "peer": "Colleagues also sent three thank-you e-cards: for building an oligonucleotide drug library now used across several departments, helping colleagues move data into a lab data template, and consistently reporting phishing test emails."
+  },
   "experience": [
     {
       "years": "2024 to present",
